@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>عيد ميلاد ابتسام | Birthday</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Great+Vibes&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(ellipse at 50% 0%, #1a0a12 0%, #0a0306 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            touch-action: pan-y pinch-zoom;
+        }
+        
+        .font-vibes {
+            font-family: 'Great Vibes', cursive;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ===== الهدية ===== */
+        .gift-box {
+            cursor: pointer;
+            width: min(78vw, 300px);
+            margin: 0 auto;
+            text-align: center;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        .gift-svg {
+            display: block;
+            width: 100%;
+            overflow: visible;
+            transform-origin: 50% 95%;
+            animation: giftWiggle 3.4s ease-in-out infinite;
+        }
+        
+        .gift-lid {
+            transform-box: fill-box;
+            transform-origin: 85% 100%;
+        }
+        
+        .gift-beam {
+            opacity: 0;
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            transform: scaleY(0);
+        }
+        
+        .gift-hint {
+            display: inline-block;
+            margin-top: 1.1rem;
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 217, 102, 0.55);
+            background: rgba(255, 105, 180, 0.16);
+            color: #FFE9A6;
+            font-weight: 700;
+            transition: opacity 0.3s;
+        }
+        
+        .gift-box.opening { pointer-events: none; }
+        .gift-box.opening .gift-hint { opacity: 0; }
+        .gift-box.opening .gift-svg { animation: giftShake 0.55s linear; }
+        .gift-box.opening .gift-lid { animation: lidOff 1s cubic-bezier(0.25, 0.8, 0.4, 1) 0.5s forwards; }
+        .gift-box.opening .gift-beam { animation: beamUp 1.1s ease-out 0.55s forwards; }
+        #giftSection.leaving { opacity: 0; transform: scale(1.06); transition: opacity 0.4s, transform 0.4s; }
+        
+        @keyframes giftWiggle {
+            0%, 72%, 100% { transform: rotate(0); }
+            76%, 88% { transform: rotate(-2.5deg) translateY(-3px); }
+            82%, 94% { transform: rotate(2.5deg) translateY(-3px); }
+        }
+        
+        @keyframes giftShake {
+            0%, 100% { transform: rotate(0); }
+            20%, 60% { transform: rotate(-3deg) scale(1.02, 0.97); }
+            40%, 80% { transform: rotate(3deg) scale(0.98, 1.03); }
+        }
+        
+        @keyframes lidOff {
+            25% { transform: translateY(-34px) rotate(5deg); opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translate(70px, -190px) rotate(42deg); opacity: 0; }
+        }
+        
+        @keyframes beamUp {
+            45% { opacity: 1; transform: scaleY(1); }
+            100% { opacity: 0.8; transform: scaleY(1.05); }
+        }
+        
+        /* ===== الكيكة والشموع ===== */
+        .cake-wrap {
+            width: 100%;
+            max-width: 400px;
+            margin: 1rem auto 0;
+        }
+        
+        .cake-wrap svg {
+            display: block;
+            width: 100%;
+            overflow: visible;
+        }
+        
+        .candle {
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        
+        .gift-box:focus, .candle:focus { outline: none; }
+        .gift-box:focus-visible .gift-hint { outline: 3px solid #FFD966; outline-offset: 3px; }
+        .candle:focus-visible rect:first-child { stroke: #FFD966; stroke-width: 2; }
+        
+        .flame {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            animation: flameDance 1.6s ease-in-out var(--d, 0s) infinite;
+        }
+        
+        .glow { animation: glowPulse 1.6s ease-in-out infinite; transition: opacity 0.4s; }
+        .ember, .smoke { opacity: 0; }
+        .smoke { stroke-dasharray: 80; stroke-dashoffset: 80; }
+        
+        .candle.out { cursor: default; }
+        .candle.out .flame { animation: flameOut 0.35s ease-in forwards; }
+        .candle.out .glow { animation: none; opacity: 0; }
+        .candle.out .ember { animation: emberFade 1.8s ease-out forwards; }
+        .candle.out .smoke { animation: smokeRise 2.2s ease-out 0.25s forwards; }
+        
+        @keyframes flameDance {
+            0%, 100% { transform: scale(1, 1) skewX(0); }
+            20% { transform: scale(0.94, 1.09) skewX(-4deg); }
+            45% { transform: scale(1.05, 0.94) skewX(3deg); }
+            70% { transform: scale(0.96, 1.06) skewX(5deg); }
+            85% { transform: scale(1.03, 0.97) skewX(-3deg); }
+        }
+        
+        @keyframes glowPulse { 50% { opacity: 0.75; } }
+        
+        @keyframes flameOut {
+            40% { transform: scale(1.1, 0.6) skewX(28deg); opacity: 1; }
+            100% { transform: scale(0.1, 0) skewX(40deg); opacity: 0; }
+        }
+        
+        @keyframes emberFade { 0%, 40% { opacity: 1; } 100% { opacity: 0; } }
+        
+        @keyframes smokeRise {
+            0% { opacity: 0; stroke-dashoffset: 80; transform: translateY(0); }
+            35% { opacity: 0.55; }
+            60% { stroke-dashoffset: 0; }
+            100% { opacity: 0; stroke-dashoffset: 0; transform: translateY(-22px); }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .gift-svg, .flame, .glow { animation: none; }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            z-index: 10;
+        }
+        
+        /* تحسينات الجوال */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- قسم الهدية -->
+        <div id="giftSection">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <p style="color: #FFD966cc; font-size: 1.2rem; margin-bottom: 0.75rem;">🎁 عندك هدية خاصة 🎁</p>
+                <h2 style="font-size: clamp(2rem, 7vw, 2.8rem); font-weight: bold; color: white;">
+                    يا <span style="color: #FFD966;">ابتسام</span>
+                </h2>
+            </div>
+            
+            <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="افتحي الهدية">
+                <svg class="gift-svg" viewBox="0 0 320 340" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="gBody" x1="0" x2="1"><stop offset="0" stop-color="#8f1546"/><stop offset=".3" stop-color="#e0407c"/><stop offset=".6" stop-color="#c92a68"/><stop offset="1" stop-color="#6f0d35"/></linearGradient>
+                        <linearGradient id="gLid" x1="0" x2="1"><stop offset="0" stop-color="#a81c55"/><stop offset=".3" stop-color="#f45c93"/><stop offset=".6" stop-color="#dc3a77"/><stop offset="1" stop-color="#851341"/></linearGradient>
+                        <linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#b57a1c"/><stop offset=".35" stop-color="#ffe9a6"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#a86c14"/></linearGradient>
+                        <linearGradient id="gBowL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".5" stop-color="#f0bd48"/><stop offset="1" stop-color="#a5670f"/></linearGradient>
+                        <linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset="1" stop-color="#ffd966" stop-opacity="0"/></linearGradient>
+                        <linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+                        <pattern id="gDots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2.4" fill="#fff" opacity=".2"/><circle cx="25" cy="25" r="2.4" fill="#fff" opacity=".2"/></pattern>
+                    </defs>
+                    <ellipse cx="160" cy="322" rx="125" ry="12" fill="#000" opacity=".45"/>
+                    <path class="gift-beam" d="M58 152L-10 -60H330L262 152z" fill="url(#gBeam)"/>
+                    <g>
+                        <path d="M48 146h224v164a10 10 0 0 1-10 10H58a10 10 0 0 1-10-10z" fill="url(#gBody)"/>
+                        <path d="M48 146h224v164a10 10 0 0 1-10 10H58a10 10 0 0 1-10-10z" fill="url(#gDots)"/>
+                        <path d="M141 146h38v174h-38z" fill="url(#gGold)"/>
+                        <path d="M145 146v174M175 146v174" stroke="#8a5510" stroke-opacity=".4"/>
+                        <path d="M48 146h224v26H48z" fill="url(#gShade)"/>
+                    </g>
+                    <g class="gift-lid">
+                        <rect x="36" y="108" width="248" height="48" rx="8" fill="url(#gLid)"/>
+                        <rect x="36" y="108" width="248" height="48" rx="8" fill="url(#gDots)"/>
+                        <path d="M42 112.500h236" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M139 108h42v48h-42z" fill="url(#gGold)"/>
+                        <path d="M154 104c-14 14-34 18-46 42l17-3 5 15c5-24 20-36 32-50z" fill="#c98a22"/>
+                        <path d="M166 104c14 14 34 18 46 42l-17-3-5 15c-5-24-20-36-32-50z" fill="#b97a18"/>
+                        <path d="M158 100C130 30 66 22 60 58c-5 32 50 48 98 44z" fill="url(#gBowL)"/>
+                        <path d="M146 96C124 60 88 48 82 62c-5 14 26 30 64 34z" fill="#8a5510" opacity=".65"/>
+                        <path d="M162 100c28-70 92-78 98-42 5 32-50 48-98 44z" fill="url(#gBowL)"/>
+                        <path d="M174 96c22-36 58-48 64-34 5 14-26 30-64 34z" fill="#8a5510" opacity=".65"/>
+                        <rect x="143" y="82" width="34" height="32" rx="11" fill="url(#gGold)"/>
+                        <path d="M152 87v22M160 85v26M168 87v22" stroke="#8a5510" stroke-opacity=".35" stroke-width="1.500"/>
+                    </g>
+                </svg>
+                <p class="gift-hint">👆 اضغطي هنا 👆</p>
+            </div>
+        </div>
+        
+        <!-- قسم عيد الميلاد -->
+        <div id="birthdaySection" class="hidden" style="width: 100%; max-width: 550px;">
+            <div style="text-align: center;">
+                <h1 class="font-vibes" style="font-size: clamp(2.8rem, 9vw, 4.5rem); color: #FFD966; margin-bottom: 0.5rem;">كل عام وأنتِ بخير</h1>
+                <h2 style="font-size: clamp(2rem, 6vw, 3rem); font-weight: bold; color: white; margin: 0.5rem 0;">
+                    يا <span style="color: #FF69B4;">ابتسام</span>
+                </h2>
+                <div style="background: rgba(255,255,255,0.05); border-radius: 2rem; padding: 1.5rem; margin: 1.5rem 0;">
+                    <p style="font-size: clamp(1rem, 4vw, 1.2rem); color: #FFE4B5; line-height: 1.8;">
+                        ✨ في يوم ميلادك الجميل ✨<br>
+                        أتمنى لكِ سنة مليئة بالفرح والحب والسعادة 🎉<br>
+                        أنتِ نجم يضيء حياتنا 💫
+                    </p>
+                </div>
+                <div style="display: inline-block; background: rgba(255,105,180,0.25); backdrop-filter: blur(12px); border-radius: 60px; padding: 0.7rem 1.8rem; border: 1px solid rgba(255,217,102,0.6);">
+                    <p style="color: #FFD966; font-size: 1.2rem; font-weight: 500;">🎂 عيد ميلاد سعيد 🎂</p>
+                </div>
+            </div>
+            
+            <!-- الكيكة والشموع -->
+            <div class="cake-wrap" id="cake">
+                <svg viewBox="0 0 360 350" role="group" aria-label="كيكة عيد الميلاد">
+                    <defs>
+                        <radialGradient id="cGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset=".45" stop-color="#ff9a3c" stop-opacity=".2"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
+                        <linearGradient id="cFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".5" stop-color="#ffab2e"/><stop offset="1" stop-color="#ff6a14"/></linearGradient>
+                        <linearGradient id="cShade" x1="0" x2="1"><stop offset="0" stop-color="#5a1030" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#5a1030" stop-opacity=".4"/></linearGradient>
+                        <linearGradient id="kPink" x1="0" x2="1"><stop offset="0" stop-color="#b93a6b"/><stop offset=".35" stop-color="#ff9dbf"/><stop offset=".65" stop-color="#f27ea8"/><stop offset="1" stop-color="#97244f"/></linearGradient>
+                        <linearGradient id="kCream" x1="0" x2="1"><stop offset="0" stop-color="#d9b69a"/><stop offset=".35" stop-color="#fffaf0"/><stop offset=".65" stop-color="#fdebd3"/><stop offset="1" stop-color="#c29a80"/></linearGradient>
+                        <linearGradient id="kPlate" x1="0" x2="1"><stop offset="0" stop-color="#8a5a18"/><stop offset=".35" stop-color="#ffe9a6"/><stop offset=".65" stop-color="#dca640"/><stop offset="1" stop-color="#7a4c10"/></linearGradient>
+                        <radialGradient id="kTop" cx=".5" cy=".6"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f6dcc6"/></radialGradient>
+                    </defs>
+                    <ellipse cx="180" cy="331" rx="160" ry="14" fill="#000" opacity=".4"/>
+                    <path d="M10 304v7a170 27 0 0 0 340 0v-7z" fill="#7a4c10"/>
+                    <ellipse cx="180" cy="304" rx="170" ry="27" fill="url(#kPlate)"/>
+                    <path d="M30 218v80a150 24 0 0 0 300 0v-80z" fill="url(#kPink)"/>
+                    <ellipse cx="180" cy="218" rx="150" ry="24" fill="url(#kTop)"/>
+                    <path d="M30 218C30.0 249.0 59.3 249.0 60.0 240.1Q63.3 235.1 63.3 237.1C63.3 269.9 92.7 269.9 93.3 245.0Q96.7 240.0 96.7 242.0C96.7 257.5 126.0 257.5 126.7 247.6Q130.0 242.6 130.0 244.6C130.0 271.4 159.3 271.4 160.0 248.9Q163.3 243.9 163.3 245.9C163.3 282.0 192.7 282.0 193.3 248.9Q196.7 243.9 196.7 245.9C196.7 263.4 226.0 263.4 226.7 247.6Q230.0 242.6 230.0 244.6C230.0 275.5 259.3 275.5 260.0 245.0Q263.3 240.0 263.3 242.0C263.3 255.9 292.7 255.9 293.3 240.1Q296.7 235.1 296.7 237.1C296.7 257.0 326.0 257.0 326.7 225.0Q330.0 220.0 330.0 218.0A150.0 24 0 0 0 30 218z" fill="url(#kCream)"/>
+                    <g fill="#fff6e6"><circle cx="33.0" cy="299.0" r="4.2"/><circle cx="34.1" cy="301.8" r="4.2"/><circle cx="37.3" cy="304.5" r="4.2"/><circle cx="42.6" cy="307.2" r="4.2"/><circle cx="49.8" cy="309.7" r="4.2"/><circle cx="59.0" cy="312.1" r="4.2"/><circle cx="70.0" cy="314.3" r="4.2"/><circle cx="82.5" cy="316.2" r="4.2"/><circle cx="96.5" cy="317.9" r="4.2"/><circle cx="111.7" cy="319.4" r="4.2"/><circle cx="127.9" cy="320.5" r="4.2"/><circle cx="144.8" cy="321.3" r="4.2"/><circle cx="162.3" cy="321.8" r="4.2"/><circle cx="180.0" cy="322.0" r="4.2"/><circle cx="197.7" cy="321.8" r="4.2"/><circle cx="215.2" cy="321.3" r="4.2"/><circle cx="232.1" cy="320.5" r="4.2"/><circle cx="248.3" cy="319.4" r="4.2"/><circle cx="263.5" cy="317.9" r="4.2"/><circle cx="277.5" cy="316.2" r="4.2"/><circle cx="290.0" cy="314.3" r="4.2"/><circle cx="301.0" cy="312.1" r="4.2"/><circle cx="310.2" cy="309.7" r="4.2"/><circle cx="317.4" cy="307.2" r="4.2"/><circle cx="322.7" cy="304.5" r="4.2"/><circle cx="325.9" cy="301.8" r="4.2"/><circle cx="327.0" cy="299.0" r="4.2"/></g>
+                    <path d="M54 142v72a126 20 0 0 0 252 0v-72z" fill="url(#kCream)"/>
+                    <g fill="#f7b9cd"><circle cx="56.0" cy="214.0" r="4"/><circle cx="57.3" cy="216.8" r="4"/><circle cx="61.0" cy="219.5" r="4"/><circle cx="67.2" cy="222.1" r="4"/><circle cx="75.7" cy="224.5" r="4"/><circle cx="86.3" cy="226.8" r="4"/><circle cx="98.8" cy="228.7" r="4"/><circle cx="113.0" cy="230.4" r="4"/><circle cx="128.5" cy="231.7" r="4"/><circle cx="145.1" cy="232.7" r="4"/><circle cx="162.4" cy="233.3" r="4"/><circle cx="180.0" cy="233.5" r="4"/><circle cx="197.6" cy="233.3" r="4"/><circle cx="214.9" cy="232.7" r="4"/><circle cx="231.5" cy="231.7" r="4"/><circle cx="247.0" cy="230.4" r="4"/><circle cx="261.2" cy="228.7" r="4"/><circle cx="273.7" cy="226.8" r="4"/><circle cx="284.3" cy="224.5" r="4"/><circle cx="292.8" cy="222.1" r="4"/><circle cx="299.0" cy="219.5" r="4"/><circle cx="302.7" cy="216.8" r="4"/><circle cx="304.0" cy="214.0" r="4"/></g>
+                    <ellipse cx="180" cy="142" rx="126" ry="21" fill="url(#kPink)"/>
+                    <path d="M54 142C54.0 168.8 85.7 168.8 86.4 163.7Q90.0 158.7 90.0 160.7C90.0 189.2 121.7 189.2 122.4 168.0Q126.0 163.0 126.0 165.0C126.0 182.1 157.7 182.1 158.4 169.8Q162.0 164.8 162.0 166.8C162.0 197.0 193.7 197.0 194.4 169.8Q198.0 164.8 198.0 166.8C198.0 180.1 229.7 180.1 230.4 168.0Q234.0 163.0 234.0 165.0C234.0 191.2 265.7 191.2 266.4 163.7Q270.0 158.7 270.0 160.7C270.0 170.8 301.7 170.8 302.4 149.0Q306.0 144.0 306.0 142.0A126.0 21 0 0 0 54 142z" fill="url(#kPink)"/>
+                    <ellipse cx="180" cy="141" rx="117" ry="17.500" fill="#ffb3cd"/>
+                    <ellipse cx="180" cy="139" rx="104" ry="14" fill="#ffc6da"/>
+                    <g class="candle" data-candle="0" role="button" tabindex="0" aria-label="شمعة 1">
+                        <rect x="60" y="26" width="48" height="124" fill="transparent"/>
+                        <circle class="glow" cx="84" cy="56" r="42" fill="url(#cGlow)"/>
+                        <clipPath id="cc0"><path d="M77 78a7 3 0 0 1 14 0V142a7 3 0 0 1-14 0z"/></clipPath>
+                        <g clip-path="url(#cc0)">
+                            <rect x="76" y="74" width="16" height="74" fill="#ffd1dc"/>
+                            <g fill="#e84a85"><path d="M76 85l16-9v6l-16 9z"/><path d="M76 100l16-9v6l-16 9z"/><path d="M76 115l16-9v6l-16 9z"/><path d="M76 130l16-9v6l-16 9z"/><path d="M76 145l16-9v6l-16 9z"/></g>
+                            <rect x="76" y="74" width="16" height="74" fill="url(#cShade)"/>
+                        </g>
+                        <ellipse cx="84" cy="78" rx="6.500" ry="2.400" fill="#fff7e2"/>
+                        <path d="M84 78v-8" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
+                        <circle class="ember" cx="84" cy="70" r="1.800" fill="#ff7a2a"/>
+                        <path class="smoke" d="M84 68c-7-9 7-15 0-25s6-15 0-25" fill="none" stroke="#e9dfe6" stroke-width="2.500" stroke-linecap="round"/>
+                        <g class="flame" id="flame0" style="--d:-0.2s">
+                            <path d="M84 74c-10 0-12-11-7-19 3-5 6-9 7-18 2 9 5 13 8 18 5 8 2 19-8 19z" fill="url(#cFlame)"/>
+                            <path d="M84 73c-6 0-7-7-4-12 2-3 3.500-6 4-11 1 5 3 8 4.500 11 3 5 1.500 12-4.500 12z" fill="#ffe58a"/>
+                            <path d="M84 72c-3 0-3.600-4-2-7 1-2 1.700-3 2-6 .6 3 1.500 4 2.300 6 1.500 3 .7 7-2.300 7z" fill="#fffdf0"/>
+                        </g>
+                    </g>
+                    <g class="candle" data-candle="1" role="button" tabindex="0" aria-label="شمعة 2">
+                        <rect x="108" y="35" width="48" height="124" fill="transparent"/>
+                        <circle class="glow" cx="132" cy="65" r="42" fill="url(#cGlow)"/>
+                        <clipPath id="cc1"><path d="M125 87a7 3 0 0 1 14 0V151a7 3 0 0 1-14 0z"/></clipPath>
+                        <g clip-path="url(#cc1)">
+                            <rect x="124" y="83" width="16" height="74" fill="#fff3cf"/>
+                            <g fill="#e0a63a"><path d="M124 94l16-9v6l-16 9z"/><path d="M124 109l16-9v6l-16 9z"/><path d="M124 124l16-9v6l-16 9z"/><path d="M124 139l16-9v6l-16 9z"/><path d="M124 154l16-9v6l-16 9z"/></g>
+                            <rect x="124" y="83" width="16" height="74" fill="url(#cShade)"/>
+                        </g>
+                        <ellipse cx="132" cy="87" rx="6.500" ry="2.400" fill="#fff7e2"/>
+                        <path d="M132 87v-8" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
+                        <circle class="ember" cx="132" cy="79" r="1.800" fill="#ff7a2a"/>
+                        <path class="smoke" d="M132 77c-7-9 7-15 0-25s6-15 0-25" fill="none" stroke="#e9dfe6" stroke-width="2.500" stroke-linecap="round"/>
+                        <g class="flame" id="flame1" style="--d:-0.9s">
+                            <path d="M132 83c-10 0-12-11-7-19 3-5 6-9 7-18 2 9 5 13 8 18 5 8 2 19-8 19z" fill="url(#cFlame)"/>
+                            <path d="M132 82c-6 0-7-7-4-12 2-3 3.500-6 4-11 1 5 3 8 4.500 11 3 5 1.500 12-4.500 12z" fill="#ffe58a"/>
+                            <path d="M132 81c-3 0-3.600-4-2-7 1-2 1.700-3 2-6 .6 3 1.500 4 2.300 6 1.500 3 .7 7-2.300 7z" fill="#fffdf0"/>
+                        </g>
+                    </g>
+                    <g class="candle" data-candle="2" role="button" tabindex="0" aria-label="شمعة 3">
+                        <rect x="156" y="38" width="48" height="124" fill="transparent"/>
+                        <circle class="glow" cx="180" cy="68" r="42" fill="url(#cGlow)"/>
+                        <clipPath id="cc2"><path d="M173 90a7 3 0 0 1 14 0V154a7 3 0 0 1-14 0z"/></clipPath>
+                        <g clip-path="url(#cc2)">
+                            <rect x="172" y="86" width="16" height="74" fill="#ffffff"/>
+                            <g fill="#f0719f"><path d="M172 97l16-9v6l-16 9z"/><path d="M172 112l16-9v6l-16 9z"/><path d="M172 127l16-9v6l-16 9z"/><path d="M172 142l16-9v6l-16 9z"/><path d="M172 157l16-9v6l-16 9z"/></g>
+                            <rect x="172" y="86" width="16" height="74" fill="url(#cShade)"/>
+                        </g>
+                        <ellipse cx="180" cy="90" rx="6.500" ry="2.400" fill="#fff7e2"/>
+                        <path d="M180 90v-8" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
+                        <circle class="ember" cx="180" cy="82" r="1.800" fill="#ff7a2a"/>
+                        <path class="smoke" d="M180 80c-7-9 7-15 0-25s6-15 0-25" fill="none" stroke="#e9dfe6" stroke-width="2.500" stroke-linecap="round"/>
+                        <g class="flame" id="flame2" style="--d:-0.5s">
+                            <path d="M180 86c-10 0-12-11-7-19 3-5 6-9 7-18 2 9 5 13 8 18 5 8 2 19-8 19z" fill="url(#cFlame)"/>
+                            <path d="M180 85c-6 0-7-7-4-12 2-3 3.500-6 4-11 1 5 3 8 4.500 11 3 5 1.500 12-4.500 12z" fill="#ffe58a"/>
+                            <path d="M180 84c-3 0-3.600-4-2-7 1-2 1.700-3 2-6 .6 3 1.500 4 2.300 6 1.500 3 .7 7-2.300 7z" fill="#fffdf0"/>
+                        </g>
+                    </g>
+                    <g class="candle" data-candle="3" role="button" tabindex="0" aria-label="شمعة 4">
+                        <rect x="204" y="35" width="48" height="124" fill="transparent"/>
+                        <circle class="glow" cx="228" cy="65" r="42" fill="url(#cGlow)"/>
+                        <clipPath id="cc3"><path d="M221 87a7 3 0 0 1 14 0V151a7 3 0 0 1-14 0z"/></clipPath>
+                        <g clip-path="url(#cc3)">
+                            <rect x="220" y="83" width="16" height="74" fill="#fff3cf"/>
+                            <g fill="#e0a63a"><path d="M220 94l16-9v6l-16 9z"/><path d="M220 109l16-9v6l-16 9z"/><path d="M220 124l16-9v6l-16 9z"/><path d="M220 139l16-9v6l-16 9z"/><path d="M220 154l16-9v6l-16 9z"/></g>
+                            <rect x="220" y="83" width="16" height="74" fill="url(#cShade)"/>
+                        </g>
+                        <ellipse cx="228" cy="87" rx="6.500" ry="2.400" fill="#fff7e2"/>
+                        <path d="M228 87v-8" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
+                        <circle class="ember" cx="228" cy="79" r="1.800" fill="#ff7a2a"/>
+                        <path class="smoke" d="M228 77c-7-9 7-15 0-25s6-15 0-25" fill="none" stroke="#e9dfe6" stroke-width="2.500" stroke-linecap="round"/>
+                        <g class="flame" id="flame3" style="--d:-1.3s">
+                            <path d="M228 83c-10 0-12-11-7-19 3-5 6-9 7-18 2 9 5 13 8 18 5 8 2 19-8 19z" fill="url(#cFlame)"/>
+                            <path d="M228 82c-6 0-7-7-4-12 2-3 3.500-6 4-11 1 5 3 8 4.500 11 3 5 1.500 12-4.500 12z" fill="#ffe58a"/>
+                            <path d="M228 81c-3 0-3.600-4-2-7 1-2 1.700-3 2-6 .6 3 1.500 4 2.300 6 1.500 3 .7 7-2.300 7z" fill="#fffdf0"/>
+                        </g>
+                    </g>
+                    <g class="candle" data-candle="4" role="button" tabindex="0" aria-label="شمعة 5">
+                        <rect x="252" y="26" width="48" height="124" fill="transparent"/>
+                        <circle class="glow" cx="276" cy="56" r="42" fill="url(#cGlow)"/>
+                        <clipPath id="cc4"><path d="M269 78a7 3 0 0 1 14 0V142a7 3 0 0 1-14 0z"/></clipPath>
+                        <g clip-path="url(#cc4)">
+                            <rect x="268" y="74" width="16" height="74" fill="#ffd1dc"/>
+                            <g fill="#e84a85"><path d="M268 85l16-9v6l-16 9z"/><path d="M268 100l16-9v6l-16 9z"/><path d="M268 115l16-9v6l-16 9z"/><path d="M268 130l16-9v6l-16 9z"/><path d="M268 145l16-9v6l-16 9z"/></g>
+                            <rect x="268" y="74" width="16" height="74" fill="url(#cShade)"/>
+                        </g>
+                        <ellipse cx="276" cy="78" rx="6.500" ry="2.400" fill="#fff7e2"/>
+                        <path d="M276 78v-8" stroke="#3a2018" stroke-width="2" stroke-linecap="round"/>
+                        <circle class="ember" cx="276" cy="70" r="1.800" fill="#ff7a2a"/>
+                        <path class="smoke" d="M276 68c-7-9 7-15 0-25s6-15 0-25" fill="none" stroke="#e9dfe6" stroke-width="2.500" stroke-linecap="round"/>
+                        <g class="flame" id="flame4" style="--d:-0.7s">
+                            <path d="M276 74c-10 0-12-11-7-19 3-5 6-9 7-18 2 9 5 13 8 18 5 8 2 19-8 19z" fill="url(#cFlame)"/>
+                            <path d="M276 73c-6 0-7-7-4-12 2-3 3.500-6 4-11 1 5 3 8 4.500 11 3 5 1.500 12-4.500 12z" fill="#ffe58a"/>
+                            <path d="M276 72c-3 0-3.600-4-2-7 1-2 1.700-3 2-6 .6 3 1.500 4 2.300 6 1.500 3 .7 7-2.300 7z" fill="#fffdf0"/>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+            
+            <div style="text-align: center; margin-top: 0.5rem;">
+                <p id="candleHint" style="color: rgba(255,255,255,0.75); font-size: 0.95rem; transition: opacity 0.4s;">✨ اضغطي على الشمعة لتطفئيها ✨</p>
+                <p style="color: rgba(255,255,255,0.4); font-size: 0.8rem; margin-top: 1rem;">💝 صُنعت بكل حب 💝</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <script>
+        (function() {
+            // لو ما تحمّلت مكتبة الكونفيتي، الصفحة تكمل بدونها
+            function pop(options) {
+                if (typeof confetti === 'function') confetti(options);
+            }
+            
+            // مكان العنصر على الشاشة، عشان يطلع الكونفيتي منه
+            function screenPoint(el, part) {
+                const r = el.getBoundingClientRect();
+                return { x: (r.left + r.width / 2) / window.innerWidth, y: (r.top + r.height * part) / window.innerHeight };
+            }
+            
+            // الكونفيتي الجميل
+            function fireConfetti() {
+                // انفجار كبير
+                pop({
+                    particleCount: 180,
+                    spread: 95,
+                    origin: { y: 0.5 },
+                    colors: ['#FFD700', '#FF69B4', '#FF1493', '#FFB6C1', '#FFA500', '#FF6347', '#FF6B6B'],
+                    startVelocity: 20,
+                    decay: 0.9
+                });
+                
+                // يسار
+                setTimeout(() => {
+                    pop({
+                        particleCount: 100,
+                        angle: 65,
+                        spread: 60,
+                        origin: { x: 0, y: 0.6 },
+                        colors: ['#FFD700', '#FF69B4', '#FF1493', '#FFA500'],
+                        startVelocity: 22
+                    });
+                }, 150);
+                
+                // يمين
+                setTimeout(() => {
+                    pop({
+                        particleCount: 100,
+                        angle: 115,
+                        spread: 60,
+                        origin: { x: 1, y: 0.6 },
+                        colors: ['#FFD700', '#FF69B4', '#FF1493', '#FFA500'],
+                        startVelocity: 22
+                    });
+                }, 150);
+                
+                // انفجار ثاني
+                setTimeout(() => {
+                    pop({
+                        particleCount: 120,
+                        spread: 100,
+                        origin: { y: 0.4 },
+                        colors: ['#FFD700', '#FF69B4', '#FF1493', '#FFB6C1'],
+                        startVelocity: 18
+                    });
+                }, 400);
+                
+                // نجوم ذهبية
+                setTimeout(() => {
+                    pop({
+                        particleCount: 60,
+                        spread: 360,
+                        ticks: 90,
+                        gravity: 0.3,
+                        startVelocity: 20,
+                        shapes: ['star'],
+                        colors: ['#FFD700', '#FFA500', '#FF69B4'],
+                        origin: { y: 0.3 }
+                    });
+                }, 700);
+                
+                // موجة أخيرة
+                setTimeout(() => {
+                    pop({
+                        particleCount: 80,
+                        spread: 80,
+                        origin: { y: 0.5 },
+                        colors: ['#FF69B4', '#FF1493', '#FFD700'],
+                        startVelocity: 25
+                    });
+                }, 1000);
+            }
+            
+            // فتح الهدية: تهتز، يطير الغطا، يطلع النور، ثم الرسالة
+            let opened = false;
+            window.openGift = function() {
+                if (opened) return;
+                opened = true;
+                const giftSection = document.getElementById('giftSection');
+                const birthdaySection = document.getElementById('birthdaySection');
+                const giftBox = document.getElementById('giftBox');
+                
+                giftBox.classList.add('opening');
+                if (navigator.vibrate) navigator.vibrate([30, 60, 30]);
+                
+                setTimeout(() => {
+                    const p = screenPoint(giftBox, 0.4);
+                    pop({ particleCount: 70, spread: 60, startVelocity: 32, origin: p, colors: ['#FFD966', '#FF69B4', '#FFF3C4', '#FF1493'] });
+                }, 700);
+                setTimeout(() => giftSection.classList.add('leaving'), 1500);
+                setTimeout(() => {
+                    giftSection.classList.add('hidden');
+                    birthdaySection.classList.remove('hidden');
+                    birthdaySection.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                    window.scrollTo(0, 0);
+                    
+                    fireConfetti();
+                    setTimeout(fireConfetti, 2200);
+                }, 1900);
+            };
+            
+            // إطفاء الشمعة: يميل اللهب وينطفي ويطلع دخان
+            let candlesLit = document.querySelectorAll('.candle').length;
+            window.blowCandle = function(index) {
+                const candle = document.querySelector(`.candle[data-candle="${index}"]`);
+                if (!candle || candle.classList.contains('out')) return;
+                candle.classList.add('out');
+                candlesLit--;
+                if (navigator.vibrate) navigator.vibrate(20);
+                pop({ particleCount: 22, spread: 45, startVelocity: 14, decay: 0.88, origin: screenPoint(candle, 0.3), colors: ['#FFD700', '#FF69B4', '#FFA500'] });
+                
+                // انطفت كل الشموع
+                if (candlesLit === 0) {
+                    const hint = document.getElementById('candleHint');
+                    hint.style.opacity = '0';
+                    setTimeout(() => {
+                        hint.textContent = '✨ تمنّي أمنية ✨';
+                        hint.style.color = '#FFD966';
+                        hint.style.fontSize = '1.25rem';
+                        hint.style.fontWeight = '700';
+                        hint.style.opacity = '1';
+                        fireConfetti();
+                    }, 700);
+                }
+            };
+            
+            // ربط الأحداث
+            function onPress(el, action) {
+                el.addEventListener('click', action);
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); action(); }
+                });
+            }
+            onPress(document.getElementById('giftBox'), openGift);
+            document.querySelectorAll('.candle').forEach((candle, idx) => onPress(candle, () => blowCandle(idx)));
+        })();
+    </script>
+</body>
+</html>
